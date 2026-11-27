@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- <link rel="stylesheet" href="./css/reset.css"> -->
+    <link rel="stylesheet" href="./css/styles.css">
+    <title>Livraria</title>
+</head>
+
+<body>
+    <div class="container">
+        <header class="topo">
+            <h1>Livraria</h1>
+            <button class="btn btn-primario">Cadastrar</button>
+        </header>
+        <main>
+            <table id="tabela" class="tabela">
+                <thead>
+                    <th>ID</th>
+                    <th>TÌTULO</th>
+                    <th>AUTOR</th>
+                    <th></th>
+                </thead>
+
+                <tbody id="corpo-tabela" class="corppo-tabela"></tbody>
+            </table>
+        </main>
+    </div>
+
+    <script type="module">
+        const url = "http://10.39.45.39:8080/v1/api/livros";
+
+        const tabela = document.getElementById("tabela");
+        const corpoTabela = document.getElementById("corpo-tabela");
+
+        const response = await fetch(url);
+        const livros = await response.json();
+
+        //Carregar os dados na tabela
+        livros.forEach(livro => {
+            const linha = document.createElement("tr");
+            const btnExcluir = document.createElement("button");
+            const btnEditar = document.createElement("button");
+
+            btnExcluir.innerText = "Excluir";
+            btnExcluir.classList.add("btn","btn-excluir");
+
+            btnEditar.innerText = "Editar";
+            btnEditar.classList.add("btn","btn-editar");
+
+            const id = livro.id;
+            const titulo = livro.titulo;
+            const autor = livro.autor;
+
+            const tdId = document.createElement("td");
+            tdId.textContent = id;
+            linha.appendChild(tdId);
+            corpoTabela.appendChild(linha);
+
+            const tdTitulo = document.createElement("td");
+            tdTitulo.textContent = titulo;
+            linha.appendChild(tdTitulo);
+            corpoTabela.appendChild(linha);
+
+
+            const tdAutor = document.createElement("td");
+            tdAutor.textContent = autor;
+            linha.appendChild(tdAutor);
+            corpoTabela.appendChild(linha);
+
+            const tdAcoes = document.createElement("td");
+            tdAcoes.appendChild(btnExcluir);
+            tdAcoes.appendChild(btnEditar);
+            linha.appendChild(tdAcoes);
+            corpoTabela.appendChild(linha);
+
+
+          
+
+
+        });
+
+    </script>
+
+</body>
+
+</html>
