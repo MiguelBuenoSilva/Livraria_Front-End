@@ -73,11 +73,13 @@
             option.textContent = editora.nome;
             editoraSelct.appendChild(option);
         });
+        
 
         //obter uma instância do botão salvar
         const btnSalvar = document.getElementById("btn_salvar");
 
-        //Adicionar um ouvinte de clque no botão
+
+        //Adicionar um ouvinte de clique no botão
         btnSalvar.addEventListener("click", async (event) => {
             event.preventDefault();
             const payLoad = {
