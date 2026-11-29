@@ -59,7 +59,7 @@
 
     <script type="module">
 
-        const url = "http://10.39.45.39:8080/v1/api/editoras";
+        const url = "http://192.168.18.3:8080/v1/api/editoras";
 
         const response = await fetch(url);
         const editoras = await response.json();
@@ -95,9 +95,9 @@
             console.log(payLoad);
 
             //Fazer a requisição
-            const urlPost = "http://10.39.45.39:8080/v1/api/livros";
+            const urlPost = "http://192.168.18.3:8080/v1/api/livros";
 
-            const reponse = await fetch(urlPost, {
+            const response = await fetch(urlPost, {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify(payLoad)
