@@ -1,136 +1,145 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Atualizar Livro</title>
-    <link rel="stylesheet" href="./css/reset.css" />
-    <link rel="stylesheet" href="./css/atualizar.css" />
-  </head>
 
-  <body>
-    <main class="container">
-      <header class="topo">
-        <h1>Atualizar Livro</h1>
-      </header>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Atualizar Livro</title>
+  <link rel="stylesheet" href="./css/reset.css" />
+  <link rel="stylesheet" href="./css/atualizar.css" />
+</head>
 
-      <form id="form-livro">
-        <div class="campo">
-          <label for="titulo">Título:</label>
-          <input type="text" name="titulo" id="titulo" required />
-        </div>
+<body>
+  <main class="container">
+    <header class="topo">
+      <h1>Atualizar Livro</h1>
+    </header>
 
-        <div class="campo">
-          <label for="autor">Autor:</label>
-          <input type="text" name="autor" id="autor" required />
-        </div>
+    <form id="form-livro">
+      <div class="campo">
+        <label for="titulo">Título:</label>
+        <input type="text" name="titulo" id="titulo" required />
+      </div>
 
-        <div class="campo">
-          <label for="preco">Preço:</label>
-          <input type="number" name="preco" id="preco" step="0.01" required />
-        </div>
+      <div class="campo">
+        <label for="autor">Autor:</label>
+        <input type="text" name="autor" id="autor" required />
+      </div>
 
-        <div class="campo">
-          <label for="ano_edicao">Ano de edição:</label>
-          <input type="number" name="ano_edicao" id="ano_edicao" required />
-        </div>
+      <div class="campo">
+        <label for="preco">Preço:</label>
+        <input type="number" name="preco" id="preco" step="0.01" required />
+      </div>
 
-        <div class="campo">
-          <label for="data_lancamento">Data de lançamento:</label>
-          <input
-            type="date"
-            name="data_lancamento"
-            id="data_lancamento"
-            required
-          />
-        </div>
+      <div class="campo">
+        <label for="ano_edicao">Ano de edição:</label>
+        <input type="number" name="ano_edicao" id="ano_edicao" required />
+      </div>
 
-        <div class="campo">
-          <label for="editora">Editora:</label>
-          <select name="editora" id="editora" required>
-            <option value="0">Selecione uma editora</option>
-          </select>
-        </div>
+      <div class="campo">
+        <label for="data_lancamento">Data de lançamento:</label>
+        <input type="date" name="data_lancamento" id="data_lancamento" required />
+      </div>
 
-        <div class="acoes-form">
-          <button type="submit" class="btn btn-primario" id="btn_atualizar">
-            Atualizar
-          </button>
-        </div>
-      </form>
-    </main>
+      <div class="campo">
+        <label for="editora">Editora:</label>
+        <select name="editora" id="editora" required>
+          <option value="0">Selecione uma editora</option>
+        </select>
+      </div>
 
-    <script type="module">
-      // 1. Pega o parâmetro "?id=..." da barra de endereços do navegador
-      const params = new URLSearchParams(window.location.search);
-      const id = params.get("id");
+      <div class="acoes-form">
+        <button type="submit" class="btn btn-primario" id="btn_atualizar">
+          Atualizar
+        </button>
+      </div>
+    </form>
+  </main>
 
-      // 2. Busca a lista de todas as editoras no backend
-      const url = `http://192.168.18.3:8080/v1/api/editoras`;
-      const response = await fetch(url);
-      const editoras = await response.json();
+  <script type="module">
 
-      // 3. Pega o elemento <select> de editoras do HTML
-      const editoraSelect = document.getElementById("editora");
+    // Pega o parâmetro "?id=..." da barra de endereços do navegador
+    const parametrosUrl = new URLSearchParams(window.location.search);
+    const id = parametrosUrl.get("id");
 
-      // 4. Para cada editora vinda do banco, cria uma <option> e coloca dentro do <select>
-      editoras.forEach((editora) => {
-        const option = document.createElement("option");
-        option.value = editora.id; // Valor enviado ao salvar (o ID)
-        option.textContent = editora.nome; // Texto visível para o usuário (o Nome)
-        editoraSelect.appendChild(option);
+    // Busca a lista de todas as editoras no backend
+    const urlEditoras = `http://10.39.45.39:8080/v1/api/editoras`;
+    const responseEditoras = await fetch(urlEditoras);
+    const editoras = await responseEditoras.json();
+
+    //  Busca os dados do livro específico usando o ID da URL
+    const urlLivros = `http://10.39.45.39:8080/v1/api/livros/${id}`;
+    const responseLivro = await fetch(urlLivros);
+    const livro = await responseLivro.json();
+
+    const editoraSelect = document.getElementById("editora");
+
+
+    //  Para cada editora vinda do banco, cria uma <option> e coloca dentro do <select>
+    editoras.forEach((editora) => {
+      const option = document.createElement("option");
+      option.value = editora.id; // Valor enviado ao salvar (o ID)
+      option.textContent = editora.nome; // Texto visível para o usuário (o Nome)
+      editoraSelect.appendChild(option);
+    });
+
+    //  Preencher os campos  da tela com os dados que vieram do banco
+    const titulo = document.getElementById("titulo");
+    titulo.value = livro.titulo;
+
+    const autor = document.getElementById("autor");
+    autor.value = livro.autor;
+
+    const preco = document.getElementById("preco");
+    preco.value = livro.preco;
+
+    const anoEdicao = document.getElementById("ano_edicao");
+    anoEdicao.value = livro.anoEdicao;
+
+    const dataLancamento = document.getElementById("data_lancamento");
+    dataLancamento.value = livro.dataLancamento;
+
+    //Selecionar a editora do livro
+    const selectEditoras = document.getElementById("editora");
+    selectEditoras.value = livro.editora.id;
+    console.log(livro.editora.id);
+
+    // Pega o botão "Atualizar" do HTML
+    const btnAtualizar = document.getElementById("btn_atualizar");
+
+
+    btnAtualizar.addEventListener("click", async (event) => {
+      event.preventDefault();
+
+      //  Monta o objeto (JSON) com o ID e os novos valores digitados nos inputs
+      const livroAtualizado = {
+        id: Number(livro.id), // Converte o ID para número para o Java saber qual linha atualizar
+        titulo: document.getElementById("titulo").value.trim(), // .trim() remove espaços extras
+        autor: document.getElementById("autor").value.trim(),
+        preco: Number(document.getElementById("preco").value.trim()),
+        anoEdicao: Number(document.getElementById("ano_edicao").value.trim()),
+        dataLancamento: document.getElementById("data_lancamento").value,
+        editora: {
+          id: Number(document.getElementById("editora").value),
+        },
+        // categoria: livro.categoria // Comentado: descomentar quando categoria for usada
+      };
+
+      //  Envia os dados atualizados para o backend usando o método PUT
+      const urlPut = `http://10.39.45.39:8080/v1/api/livros`;
+
+      const response = await fetch(urlPut, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" }, // Avisa que o corpo é um JSON
+        body: JSON.stringify(livroAtualizado), // Transforma o objeto JS em texto JSON
       });
 
-      // 5. Busca os dados do livro específico usando o ID da URL
-      const responseLivro = await fetch(
-        `http://192.168.18.3:8080/v1/api/livros/${id}`,
-      );
-      const livro = await responseLivro.json();
 
-      // 6. Preenche cada campo <input> e <select> da tela com os dados que vieram do banco
-      document.querySelector("#titulo").value = livro.titulo;
-      document.querySelector("#autor").value = livro.autor;
-      document.querySelector("#preco").value = livro.preco;
-      document.querySelector("#ano_edicao").value = livro.anoEdicao;
-      document.querySelector("#data_lancamento").value = livro.dataLancamento;
-      document.querySelector("#editora").value = livro.editora.id;
+      alert("Livro atualizado com sucesso!");
+    });
 
-      // 7. Pega o botão "Atualizar" do HTML
-      const btnAtualizar = document.getElementById("btn_atualizar");
+  </script>
 
-      // 8. Fica "escutando" o clique no botão Atualizar
-      btnAtualizar.addEventListener("click", async (event) => {
-        // Impede que o formulário recarregue a página antes de enviar os dados
-        event.preventDefault();
+</body>
 
-        // 9. Monta o objeto (JSON) com o ID e os novos valores digitados nos inputs
-        const payLoad = {
-          id: Number(id), // Converte o ID para número para o Java saber qual linha atualizar
-          titulo: document.getElementById("titulo").value.trim(), // .trim() remove espaços extras
-          autor: document.getElementById("autor").value.trim(),
-          preco: Number(document.getElementById("preco").value.trim()),
-          anoEdicao: Number(document.getElementById("ano_edicao").value.trim()),
-          dataLancamento: document.getElementById("data_lancamento").value,
-          editora: {
-            id: Number(document.getElementById("editora").value),
-          },
-          // categoria: livro.categoria // Comentado: descomentar quando categoria for usada
-        };
-
-        console.log(payLoad); // Mostra no Console (F12) o pacote que está sendo enviado
-
-        // 10. Envia os dados atualizados para o backend usando o método PUT
-        const urlPut = `http://192.168.18.3:8080/v1/api/livros`;
-
-        const response = await fetch(urlPut, {
-          method: "PUT", // Indica ao servidor que é uma atualização de registro
-          headers: { "Content-Type": "application/json" }, // Avisa que o corpo é um JSON
-          body: JSON.stringify(payLoad), // Transforma o objeto JS em texto JSON
-        });
-
-        // 11. Exibe mensagem de confirmação na tela
-        alert("Livro atualizado com sucesso!");
-      });
-    </script>
-  </body>
 </html>

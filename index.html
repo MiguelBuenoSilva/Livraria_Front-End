@@ -38,7 +38,7 @@
         //Função para carregar a lista de livro do banco de dados
         async function carregarLista() {
 
-            const url = "http://192.168.18.3:8080/v1/api/livros";
+            const url = `http://10.39.45.39:8080/v1/api/livros`;
 
             // const tabela = document.getElementById("tabela");
             // tabela.innerHTML = "";
@@ -70,7 +70,7 @@
                 btnEditar.classList.add("btn", "btn-editar");
                 btnEditar.addEventListener("click", () => {
                     window.location.href = `atualizar-livro.html?id=${livro.id}`;
-                    editar(livro.id);
+                    
                 });
 
                 const id = livro.id;
@@ -113,7 +113,7 @@
                 return;
             }
 
-            const urlDelete = `http://192.168.18.3:8080/v1/api/livros/${id}`;
+            const urlDelete = `http://10.39.45.39:8080/v1/api/livros/${id}`;
 
             const response = await fetch(
                 urlDelete,
@@ -142,7 +142,7 @@
                 return;
             }
 
-            const urlPut = `http://192.168.18.3:8080/v1/api/livros/${id}`;
+            const urlPut = `http://10.39.45.39:8080/v1/api/livros/${id}`;
 
             const response = await fetch(
                 urlPut,
