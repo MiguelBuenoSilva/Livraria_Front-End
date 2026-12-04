@@ -78,12 +78,12 @@
     //  Para cada editora vinda do banco, cria uma <option> e coloca dentro do <select>
     editoras.forEach((editora) => {
       const option = document.createElement("option");
-      option.value = editora.id; // Valor enviado ao salvar (o ID)
+      option.value = editora.id; 
       option.textContent = editora.nome; // Texto visível para o usuário (o Nome)
       editoraSelect.appendChild(option);
     });
 
-    //  Preencher os campos  da tela com os dados que vieram do banco
+    //  Preencher os campos da tela com os dados que vieram do banco
     const titulo = document.getElementById("titulo");
     titulo.value = livro.titulo;
 
@@ -104,7 +104,7 @@
     selectEditoras.value = livro.editora.id;
     console.log(livro.editora.id);
 
-    // Pega o botão "Atualizar" do HTML
+   
     const btnAtualizar = document.getElementById("btn_atualizar");
 
 

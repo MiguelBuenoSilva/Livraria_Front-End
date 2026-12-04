@@ -18,7 +18,7 @@
         </header>
 
         <main>
-
+            <h2 id="total-livros">Total de livros:</h2>
             <table id="tabela" class="tabela">
                 <thead>
                     <th>ID</th>
@@ -29,32 +29,52 @@
                 <tbody id="corpo-tabela" class="corpo-tabela"></tbody>
             </table>
 
+            <!--Páginas do resultado-->
+            <ul id="paginacao"> <!--Números da página criadas dinâmicamnete--> </ul>
+
+
         </main>
     </div>
 
     <script type="module">
+
+        const paginacao = document.getElementById("paginacao");
+        const urlBase = "http://10.39.45.39:8080/v1/api/livros";
+
+
         carregarLista();
 
         //Função para carregar a lista de livro do banco de dados
-        async function carregarLista() {
 
-            const url = `http://10.39.45.39:8080/v1/api/livros`;
+        async function carregarLista() {
+            const urlParametros = new URLSearchParams(window.location.search);
+            const numeroPagina = urlParametros.get("page");
+
+            const url = `${urlBase}?size=6&page=${numeroPagina - 1}&sort=titulo,ASC`;
 
             // const tabela = document.getElementById("tabela");
             // tabela.innerHTML = "";
             const corpoTabela = document.getElementById("corpo-tabela");
             corpoTabela.innerHTML = "";
 
+            const btnProximo = document.getElementById("btnPrimeira");
+            const btnAnterior = document.getElementById("btnUltima");
+
+            const totalLivros = document.getElementById("total-livros");
+
             const btnCadastrar = document.getElementById("btn-cadastrar");
             btnCadastrar.addEventListener("click", () => {
                 window.location.href = "cadastro-livro.html";
             });
 
-            const response = await fetch(url);
-            const livros = await response.json();
+            const response = await fetch(url, { method: "GET" });
+            const dados = await response.json();
+
+
+            totalLivros.innerText = `Total de livros ${dados.totalElements}`;
 
             //Carregar os dados na tabela
-            livros.forEach(livro => {
+            dados.content.forEach(livro => {
                 const linha = document.createElement("tr");
                 const btnExcluir = document.createElement("button");
                 const btnEditar = document.createElement("button");
@@ -70,7 +90,7 @@
                 btnEditar.classList.add("btn", "btn-editar");
                 btnEditar.addEventListener("click", () => {
                     window.location.href = `atualizar-livro.html?id=${livro.id}`;
-                    
+
                 });
 
                 const id = livro.id;
@@ -101,6 +121,15 @@
 
             });
 
+            //Criando a paginação
+            const totalPaginas = Number(dados.totalPages);
+
+            for (let i = 0; i < totalPaginas; i++) {
+                const pagina = document.createElement("li");
+                pagina.innerHTML = `<a href = index.html?page=${i + 1}>${i + 1}</a>`;
+                paginacao.appendChild(pagina);
+
+            }
         }
 
         //Função para excluir os livros de uma tabela
@@ -135,7 +164,7 @@
         //Função para Atualizar os dados de um livro
         async function editar(id) {
 
-              const mensagem = `Confirma a atualização do livro?`;
+            const mensagem = `Confirma a atualização do livro?`;
             const opcao = confirm(mensagem);
 
             if (opcao == false) {
@@ -148,7 +177,7 @@
                 urlPut,
                 {
                     method: "PUT"
-                    
+
                 }
             );
 
@@ -159,7 +188,7 @@
             } else {
                 alert("Ocorreu um erro durante a atualização!");
             }
-            
+
         }
 
 
